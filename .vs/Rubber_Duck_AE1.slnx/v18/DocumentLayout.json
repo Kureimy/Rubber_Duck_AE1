@@ -18,12 +18,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -32,7 +28,7 @@
               "RelativeDocumentMoniker": "Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp",
               "ToolTip": "C:\\Users\\0autik70\\Downloads\\Gitrepo\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp",
               "RelativeToolTip": "Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp",
-              "ViewState": "AgIAAD4AAAAAAAAAAAAuwEwAAAA6AAAAAAAAAA==",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADMAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T16:00:17.74Z",
               "EditorCaption": "",
@@ -46,9 +42,10 @@
               "RelativeDocumentMoniker": "Rubber_Duck_AE1\\Entity.h",
               "ToolTip": "C:\\Users\\0autik70\\Downloads\\Gitrepo\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Entity.h",
               "RelativeToolTip": "Rubber_Duck_AE1\\Entity.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-12-01T16:48:44.699Z",
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             }
           ]

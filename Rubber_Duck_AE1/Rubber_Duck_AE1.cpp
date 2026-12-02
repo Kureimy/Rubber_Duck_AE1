@@ -4,15 +4,67 @@
 #include <iostream>
 #include "Entity.h"
 #include <string>
+#include <ctime>
+
 Entity Player;
 Entity Computer;
+
+
 
 void SetPlayerVariable(Entity &entity)
 {
     entity.Health = 100;
     entity.Energy = 100;
     entity.EndTurnRecharge = 5;
+    entity.Damage = 0;
+    entity.HitChance = 0;
 }
+
+void AttackAction(Entity target)
+{
+    int HitChance = rand() % 10 + 1;
+    std::cout << "Hit Chance: " << HitChance << '\n';
+    int Damage = rand() % 16 + 1;
+    int EnergyCost = 10;
+    target = Computer;
+    if ((HitChance <= 8) && (Player.Energy >= EnergyCost))
+    {
+        Player.Energy -= EnergyCost;
+        target.TakeDmg(Damage);
+        std::cout << target.Health;
+    }
+    else if (HitChance > 8)
+    {
+        Player.Energy -= EnergyCost;
+        std::cout << "attack missed!";
+    }
+    else
+    {
+        std::cout << "not enough energy";
+    }
+}
+
+void SpecialAttackAction(Entity target, Entity user)
+{
+    int HitChance = rand() % 2 + 1;
+    int Damage = rand() % 20 + 5;
+    int EnergyCost = 25;
+    target = Computer;
+    if ((HitChance <= 1) && (Player.Energy >= EnergyCost))
+    {
+        target.TakeDmg(Damage);
+        std::cout << target.Health;
+    }
+    else if (HitChance > 1)
+    {
+        std::cout << "attack missed!";
+    }
+    else
+    {
+        std::cout << "not enough energy";
+    }
+}
+
 
 enum Actions {
     Attack = 1,
@@ -29,10 +81,13 @@ void UpdatePlayerAction(Actions action)
     PlayerAction = action;
     switch (action) {
     case 1:
-        std::cout << "player attacks for: ";
+        //std::cout << "player attacks! \n";
+        //Computer.TakeDmg(5);
+        AttackAction(Computer);
         break;
     case 2:
-        std::cout << "player special attacks!";
+        std::cout << "player special attacks! \n";
+        SpecialAttackAction(Computer);
         break;
     case 3:
         std::cout << "player recharges!";
@@ -41,13 +96,14 @@ void UpdatePlayerAction(Actions action)
         std::cout << "player defends!";
         break;
     case 5:
-        std::cout << "player heals for: ";
+        std::cout << "player heals!";
         break;
         }
 }
 
 int main()
 {
+    srand(time(0));
     int PlayerInput;
     SetPlayerVariable(Player);
     SetPlayerVariable(Computer);
