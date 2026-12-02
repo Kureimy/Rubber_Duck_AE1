@@ -77,11 +77,20 @@ int main()
     std::cout << "\nComputer health: " << Computer.Health;
     std::cout << "\nComputer energy: " << Computer.Energy;
 
-    std::cout << "\nChoose your action: 1. Attack, 2. Recharge, 3. Defend, 4. Heal" << std::endl;
+    std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
+    //std::cin >> PlayerAction;
 	std::cin >> PlayerInput;
-    
+    if (PlayerInput <= 5) 
+    {
+        UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+    }
+    else
+    {
+        std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
+        std::cin >> PlayerInput;
+        UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+    }
 
-    UpdatePlayerAction(static_cast<Actions>(PlayerInput));
     //std::cout << "\n Action: " << PlayerAction;
 
 }
