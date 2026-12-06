@@ -8,7 +8,7 @@
 
 Entity Player;
 Entity Computer;
-
+bool Playerturn = true;
 
 
 void SetPlayerVariable(Entity &entity)
@@ -44,16 +44,17 @@ void AttackAction(Entity target)
     }
 }
 
-void SpecialAttackAction(Entity target, Entity user)
+void SpecialAttackAction(Entity target)
 {
     int HitChance = rand() % 2 + 1;
-    int Damage = rand() % 20 + 5;
+    int Damage = rand() % (5 + 20 - 1);
     int EnergyCost = 25;
     target = Computer;
     if ((HitChance <= 1) && (Player.Energy >= EnergyCost))
     {
         target.TakeDmg(Damage);
         std::cout << target.Health;
+        //std::cout << Damage;
     }
     else if (HitChance > 1)
     {
