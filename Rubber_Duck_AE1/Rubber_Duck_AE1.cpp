@@ -8,6 +8,8 @@
 
 Entity Player;
 Entity Computer;
+
+
 bool Playerturn = true;
 
 
@@ -20,20 +22,34 @@ void SetPlayerVariable(Entity &entity)
     entity.HitChance = 0;
 }
 
-void AttackAction(Entity target)
+void AttackAction()
 {
-    int HitChance = rand() % 10 + 1;
-    std::cout << "Hit Chance: " << HitChance << '\n';
+    int DiceRoll = rand() % 101;
+    int HitChance = 80;
+    std::cout << "dice rolled: " << DiceRoll << '\n';
     int Damage = rand() % 16 + 1;
     int EnergyCost = 10;
-    target = Computer;
-    if ((HitChance <= 8) && (Player.Energy >= EnergyCost))
+    //Entity target;
+    // gets target
+    Entity& target;
+    if (Playerturn)
+    {
+        target = Computer;
+    }
+    else
+    {
+        target = Player;
+    }
+    
+    target.HitChance = HitChance;
+    //hit chance logic
+    if ((DiceRoll <= HitChance) && (Player.Energy >= EnergyCost))
     {
         Player.Energy -= EnergyCost;
         target.TakeDmg(Damage);
         std::cout << target.Health;
     }
-    else if (HitChance > 8)
+    else if (DiceRoll > HitChance)
     {
         Player.Energy -= EnergyCost;
         std::cout << "attack missed!";
@@ -44,19 +60,33 @@ void AttackAction(Entity target)
     }
 }
 
-void SpecialAttackAction(Entity target)
+void SpecialAttackAction()
 {
-    int HitChance = rand() % 2 + 1;
+    int DiceRoll = rand() % 101;
+    int HitChance = 50;
+    std::cout << "dice rolled: " << DiceRoll << '\n';
     int Damage = rand() % (5 + 20 - 1);
     int EnergyCost = 25;
-    target = Computer;
-    if ((HitChance <= 1) && (Player.Energy >= EnergyCost))
+    //Entity& target;
+    //get target
+    if (Playerturn)
+    {
+        target = Computer;
+        std::cout << "target: ";
+    }
+    else
+    {
+        target = Player;
+    }
+
+    //hit chance logic
+    if ((DiceRoll <= HitChance) && (Player.Energy >= EnergyCost))
     {
         target.TakeDmg(Damage);
-        std::cout << target.Health;
+        std::cout << "HELLO: " << target.Health;
         //std::cout << Damage;
     }
-    else if (HitChance > 1)
+    else if (DiceRoll > HitChance)
     {
         std::cout << "attack missed!";
     }
@@ -84,11 +114,11 @@ void UpdatePlayerAction(Actions action)
     case 1:
         //std::cout << "player attacks! \n";
         //Computer.TakeDmg(5);
-        AttackAction(Computer);
+        AttackAction();
         break;
     case 2:
         std::cout << "player special attacks! \n";
-        SpecialAttackAction(Computer);
+        SpecialAttackAction();
         break;
     case 3:
         std::cout << "player recharges!";
@@ -128,25 +158,33 @@ int main()
     //case 5:
     //    std::cout << "player heals for: ";
     //}
-    std::cout << "\nPlayer health: " << Player.Health;
-    std::cout << "\nPlayer energy: " << Player.Energy;
 
-    std::cout << "\nComputer health: " << Computer.Health;
-    std::cout << "\nComputer energy: " << Computer.Energy;
+    while ((Player.Health > 0) && (Computer.Health > 0)) {
 
-    std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
-    //std::cin >> PlayerAction;
-	std::cin >> PlayerInput;
-    if (PlayerInput <= 5) 
-    {
-        UpdatePlayerAction(static_cast<Actions>(PlayerInput));
-    }
-    else
-    {
+        std::cout << "\nPlayer health: " << Player.Health;
+        std::cout << "\nPlayer energy: " << Player.Energy;
+
+        std::cout << "\nComputer health: " << Computer.Health;
+        std::cout << "\nComputer energy: " << Computer.Energy;
+
         std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
+        //std::cin >> PlayerAction;
         std::cin >> PlayerInput;
-        UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+        if (PlayerInput <= 5)
+        {
+            UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+        }
+        else
+        {
+            std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
+            std::cin >> PlayerInput;
+            UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+        }
+
+
+
     }
+
 
     //std::cout << "\n Action: " << PlayerAction;
 
