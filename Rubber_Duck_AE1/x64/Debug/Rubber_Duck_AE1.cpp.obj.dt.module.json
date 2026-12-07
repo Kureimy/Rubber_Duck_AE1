@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "x64\\Debug\\Rubber_Duck_AE1.cpp.obj.dt.obj",
+            "primary-output": "x64\\Debug\\Rubber_Duck_AE1.obj",
             "outputs": [
                 "x64\\Debug\\Rubber_Duck_AE1.cpp.obj.dt.module.json",
                 "x64\\Debug\\Rubber_Duck_AE1.cpp.obj.dt.d.json"

@@ -9,14 +9,13 @@
 Entity Player;
 Entity Computer;
 
-
 bool Playerturn = true;
 
 
 void SetPlayerVariable(Entity &entity)
 {
     entity.Health = 100;
-    entity.Energy = 100;
+    entity.Energy = 1009;
     entity.EndTurnRecharge = 5;
     entity.Damage = 0;
     entity.HitChance = 0;
@@ -31,27 +30,28 @@ void AttackAction()
     int EnergyCost = 10;
     //Entity target;
     // gets target
-    Entity& target;
-    if (Playerturn)
-    {
-        target = Computer;
-    }
-    else
-    {
-        target = Player;
-    }
+    Entity& target = Playerturn ? Computer : Player;
+    Entity& user = Playerturn ? Player : Computer;
+    //if (Playerturn)
+    //{
+    //      target = Computer;
+    //}
+    //else
+    //{
+    //      target = Player;
+    //}
     
-    target.HitChance = HitChance;
+    //target.HitChance = HitChance;
     //hit chance logic
-    if ((DiceRoll <= HitChance) && (Player.Energy >= EnergyCost))
+    if ((DiceRoll <= HitChance) && (user.Energy >= EnergyCost))
     {
-        Player.Energy -= EnergyCost;
+        user.Energy -= EnergyCost;
         target.TakeDmg(Damage);
-        std::cout << target.Health;
+        //std::cout << target.Health;
     }
     else if (DiceRoll > HitChance)
     {
-        Player.Energy -= EnergyCost;
+        user.Energy -= EnergyCost;
         std::cout << "attack missed!";
     }
     else
@@ -69,25 +69,29 @@ void SpecialAttackAction()
     int EnergyCost = 25;
     //Entity& target;
     //get target
-    if (Playerturn)
-    {
-        target = Computer;
-        std::cout << "target: ";
-    }
-    else
-    {
-        target = Player;
-    }
+    Entity& target = Playerturn ? Computer : Player; // my friend lukas told me to use this instead of the if statement below, but i dont understand it
+    Entity& user = Playerturn ? Player : Computer;
+    //if (Playerturn)
+    //{
+    //    target = Computer;
+    //    std::cout << "target: ";
+    //}
+    //else
+    //{
+    //    target = Player;
+    //}
 
     //hit chance logic
-    if ((DiceRoll <= HitChance) && (Player.Energy >= EnergyCost))
+    if ((DiceRoll <= HitChance) && (user.Energy >= EnergyCost))
     {
+        user.Energy -= EnergyCost;
         target.TakeDmg(Damage);
         std::cout << "HELLO: " << target.Health;
         //std::cout << Damage;
     }
     else if (DiceRoll > HitChance)
     {
+        user.Energy -= EnergyCost;
         std::cout << "attack missed!";
     }
     else

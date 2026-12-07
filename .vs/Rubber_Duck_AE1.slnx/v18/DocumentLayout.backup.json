@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Meo\\Documents\\GitHub\\Rubber_Duck_AE1\\",
+  "WorkspaceRootPath": "C:\\Users\\Kurei\\Documents\\docs\\Solent uni\\Year 1\\Rubber_Duck_AE1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D5987BE1-2B12-4831-8FD9-AAE9576AD2CE}|Rubber_Duck_AE1\\Rubber_Duck_AE1.vcxproj|C:\\Users\\Meo\\Documents\\GitHub\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{D5987BE1-2B12-4831-8FD9-AAE9576AD2CE}|Rubber_Duck_AE1\\Rubber_Duck_AE1.vcxproj|C:\\Users\\Kurei\\Documents\\docs\\Solent uni\\Year 1\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D5987BE1-2B12-4831-8FD9-AAE9576AD2CE}|Rubber_Duck_AE1\\Rubber_Duck_AE1.vcxproj|solutionrelative:Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D5987BE1-2B12-4831-8FD9-AAE9576AD2CE}|Rubber_Duck_AE1\\Rubber_Duck_AE1.vcxproj|C:\\Users\\Meo\\Documents\\GitHub\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Entity.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{D5987BE1-2B12-4831-8FD9-AAE9576AD2CE}|Rubber_Duck_AE1\\Rubber_Duck_AE1.vcxproj|C:\\Users\\Kurei\\Documents\\docs\\Solent uni\\Year 1\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Entity.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D5987BE1-2B12-4831-8FD9-AAE9576AD2CE}|Rubber_Duck_AE1\\Rubber_Duck_AE1.vcxproj|solutionrelative:Rubber_Duck_AE1\\Entity.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
@@ -24,11 +24,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Rubber_Duck_AE1.cpp",
-              "DocumentMoniker": "C:\\Users\\Meo\\Documents\\GitHub\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp",
+              "DocumentMoniker": "C:\\Users\\Kurei\\Documents\\docs\\Solent uni\\Year 1\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp",
               "RelativeDocumentMoniker": "Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp",
-              "ToolTip": "C:\\Users\\Meo\\Documents\\GitHub\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp",
+              "ToolTip": "C:\\Users\\Kurei\\Documents\\docs\\Solent uni\\Year 1\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp",
               "RelativeToolTip": "Rubber_Duck_AE1\\Rubber_Duck_AE1.cpp",
-              "ViewState": "AgIAADMAAAAAAAAAAAAAAEUAAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABEAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T16:00:17.74Z",
               "EditorCaption": "",
@@ -38,11 +38,11 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "Entity.h",
-              "DocumentMoniker": "C:\\Users\\Meo\\Documents\\GitHub\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Entity.h",
+              "DocumentMoniker": "C:\\Users\\Kurei\\Documents\\docs\\Solent uni\\Year 1\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Entity.h",
               "RelativeDocumentMoniker": "Rubber_Duck_AE1\\Entity.h",
-              "ToolTip": "C:\\Users\\Meo\\Documents\\GitHub\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Entity.h",
+              "ToolTip": "C:\\Users\\Kurei\\Documents\\docs\\Solent uni\\Year 1\\Rubber_Duck_AE1\\Rubber_Duck_AE1\\Entity.h",
               "RelativeToolTip": "Rubber_Duck_AE1\\Entity.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-12-01T16:48:44.699Z",
               "EditorCaption": "",
