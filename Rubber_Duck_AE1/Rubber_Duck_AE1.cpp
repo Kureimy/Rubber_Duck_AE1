@@ -5,6 +5,7 @@
 #include "Entity.h"
 #include <string>
 #include <ctime>
+#include <random>
 
 Entity Player;
 Entity Computer;
@@ -23,15 +24,24 @@ void SetPlayerVariable(Entity &entity)
 
 void AttackAction()
 {
+    Entity& target = Playerturn ? Computer : Player;
+    Entity& user = Playerturn ? Player : Computer;
+    std::default_random_engine re;
+    re.seed(time(NULL));
+    std::uniform_int_distribution<int> uni(1, 15);
+
+   
     int DiceRoll = rand() % 101;
     int HitChance = 80;
     std::cout << "dice rolled: " << DiceRoll << '\n';
-    int Damage = rand() % 16 + 1;
+    int Damage = uni(re);
     int EnergyCost = 10;
+
+
     //Entity target;
-    // gets target
-    Entity& target = Playerturn ? Computer : Player;
-    Entity& user = Playerturn ? Player : Computer;
+    //// gets target
+
+    //std::cout << "player turn: " << Playerturn;
     //if (Playerturn)
     //{
     //      target = Computer;
@@ -47,6 +57,7 @@ void AttackAction()
     {
         user.Energy -= EnergyCost;
         target.TakeDmg(Damage);
+        std::cout << "hit for: " << Damage;
         //std::cout << target.Health;
     }
     else if (DiceRoll > HitChance)
@@ -62,15 +73,20 @@ void AttackAction()
 
 void SpecialAttackAction()
 {
+    Entity& target = Playerturn ? Computer : Player; // my friend lukas told me to use this instead of the if statement below, but i dont understand it
+    Entity& user = Playerturn ? Player : Computer;
+    std::default_random_engine re;
+    re.seed(time(NULL));
+    std::uniform_int_distribution<int> uni(5, 25);
+    
     int DiceRoll = rand() % 101;
     int HitChance = 50;
     std::cout << "dice rolled: " << DiceRoll << '\n';
-    int Damage = rand() % (5 + 20 - 1);
+    int Damage = uni(re);
     int EnergyCost = 25;
     //Entity& target;
     //get target
-    Entity& target = Playerturn ? Computer : Player; // my friend lukas told me to use this instead of the if statement below, but i dont understand it
-    Entity& user = Playerturn ? Player : Computer;
+
     //if (Playerturn)
     //{
     //    target = Computer;
@@ -86,7 +102,7 @@ void SpecialAttackAction()
     {
         user.Energy -= EnergyCost;
         target.TakeDmg(Damage);
-        std::cout << "HELLO: " << target.Health;
+        std::cout << "hit for: " << Damage;
         //std::cout << Damage;
     }
     else if (DiceRoll > HitChance)
@@ -98,6 +114,18 @@ void SpecialAttackAction()
     {
         std::cout << "not enough energy";
     }
+}
+
+void RechargeAction()
+{
+    Entity& target = Playerturn ? Computer : Player;
+    Entity& user = Playerturn ? Player : Computer;
+    int RechargeAmount = 20;
+    int HitChangeBuff = 20;
+
+    user.Energy += RechargeAmount;
+    target.HitChance += HitChangeBuff;
+
 }
 
 
@@ -125,6 +153,7 @@ void UpdatePlayerAction(Actions action)
         SpecialAttackAction();
         break;
     case 3:
+        RechargeAction();
         std::cout << "player recharges!";
         break;
     case 4:
