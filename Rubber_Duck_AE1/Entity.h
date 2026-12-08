@@ -4,10 +4,14 @@ class Entity
 {
 public:
     int Health;
-    int Energy;
+    int MaxHealth;
+    float Energy;
+    float MaxEnergy;
     float EndTurnRecharge;
     int HitChance;
     int Damage;
+    bool HasHealed;
+    
 
     int TakeDmg(int dmg)
     {
@@ -16,7 +20,7 @@ public:
 
         if (Health <= 0)
         {
-            std::cout << "died...";
+            std::cout << "\ndied...";
         }
         
         return Health;

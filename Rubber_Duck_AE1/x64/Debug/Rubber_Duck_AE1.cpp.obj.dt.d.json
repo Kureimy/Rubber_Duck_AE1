@@ -1,7 +1,7 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\0autik70\\downloads\\gitrepo\\rubber_duck_ae1\\rubber_duck_ae1\\rubber_duck_ae1.cpp",
+        "Source": "c:\\users\\0autik70\\downloads\\rubber_duck_ae1\\rubber_duck_ae1\\rubber_duck_ae1.cpp",
         "ProvidedModule": "",
         "Includes": [
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\iostream",
@@ -128,7 +128,7 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\clocale",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\locale.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\ostream",
-            "c:\\users\\0autik70\\downloads\\gitrepo\\rubber_duck_ae1\\rubber_duck_ae1\\entity.h",
+            "c:\\users\\0autik70\\downloads\\rubber_duck_ae1\\rubber_duck_ae1\\entity.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\string",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\random",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_int128.hpp",

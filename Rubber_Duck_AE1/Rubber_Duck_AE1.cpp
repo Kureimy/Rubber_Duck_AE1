@@ -12,14 +12,32 @@ Entity Computer;
 
 bool Playerturn = true;
 
-
 void SetPlayerVariable(Entity &entity)
 {
     entity.Health = 100;
-    entity.Energy = 1009;
+    entity.MaxHealth = 100;
+    entity.Energy = 100;
+    entity.MaxEnergy = 100;
     entity.EndTurnRecharge = 5;
     entity.Damage = 0;
     entity.HitChance = 0;
+    entity.HasHealed = false;
+}
+
+void EndTurnRecharge()
+{
+    
+    if (Player.Energy < Player.MaxEnergy)
+    {
+        Player.Energy += Player.EndTurnRecharge;
+        std::cout << "\nPlayer energy recharged!";
+    }
+
+    if (Computer.Energy < Computer.MaxEnergy)
+    {
+        Computer.Energy += Computer.EndTurnRecharge;
+        std::cout << "\nComputer energy recharged!";
+    }
 }
 
 void AttackAction()
@@ -33,10 +51,11 @@ void AttackAction()
    
     int DiceRoll = rand() % 101;
     int HitChance = 80;
-    std::cout << "dice rolled: " << DiceRoll << '\n';
+    user.HitChance = HitChance;
+    //std::cout << "\ndice rolled: " << DiceRoll << '\n';
     int Damage = uni(re);
     int EnergyCost = 10;
-
+    //std::cout << "\nhit chance: " << user.HitChance;
 
     //Entity target;
     //// gets target
@@ -53,21 +72,21 @@ void AttackAction()
     
     //target.HitChance = HitChance;
     //hit chance logic
-    if ((DiceRoll <= HitChance) && (user.Energy >= EnergyCost))
+    if ((DiceRoll <= user.HitChance) && (user.Energy >= EnergyCost))
     {
         user.Energy -= EnergyCost;
         target.TakeDmg(Damage);
-        std::cout << "hit for: " << Damage;
+        std::cout << "\nhit for: " << Damage;
         //std::cout << target.Health;
     }
     else if (DiceRoll > HitChance)
     {
         user.Energy -= EnergyCost;
-        std::cout << "attack missed!";
+        std::cout << "\nattack missed!";
     }
     else
     {
-        std::cout << "not enough energy";
+        std::cout << "\nnot enough energy";
     }
 }
 
@@ -81,12 +100,12 @@ void SpecialAttackAction()
     
     int DiceRoll = rand() % 101;
     int HitChance = 50;
-    std::cout << "dice rolled: " << DiceRoll << '\n';
+    user.HitChance = HitChance;
+    //std::cout << "\ndice rolled: " << DiceRoll << '\n';
     int Damage = uni(re);
     int EnergyCost = 25;
     //Entity& target;
     //get target
-
     //if (Playerturn)
     //{
     //    target = Computer;
@@ -98,21 +117,21 @@ void SpecialAttackAction()
     //}
 
     //hit chance logic
-    if ((DiceRoll <= HitChance) && (user.Energy >= EnergyCost))
+    if ((DiceRoll <= user.HitChance) && (user.Energy >= EnergyCost))
     {
         user.Energy -= EnergyCost;
         target.TakeDmg(Damage);
-        std::cout << "hit for: " << Damage;
+        std::cout << "\nhit for: " << Damage;
         //std::cout << Damage;
     }
     else if (DiceRoll > HitChance)
     {
         user.Energy -= EnergyCost;
-        std::cout << "attack missed!";
+        std::cout << "\nattack missed!";
     }
     else
     {
-        std::cout << "not enough energy";
+        std::cout << "\nnot enough energy";
     }
 }
 
@@ -120,11 +139,49 @@ void RechargeAction()
 {
     Entity& target = Playerturn ? Computer : Player;
     Entity& user = Playerturn ? Player : Computer;
-    int RechargeAmount = 20;
+    int RechargeMultiplier = 5;
     int HitChangeBuff = 20;
 
-    user.Energy += RechargeAmount;
+    if (user.Energy < user.MaxEnergy)
+    {
+        user.Energy += user.EndTurnRecharge * RechargeMultiplier;
+    }
+    
     target.HitChance += HitChangeBuff;
+    //std::cout << target.HitChance;
+}
+
+void DefendAction()
+{
+    Entity& target = Playerturn ? Computer : Player;
+    Entity& user = Playerturn ? Player : Computer;
+    int HitChanceDebuff = 50;
+    float EnergyChargeDebuff = 0.30;
+
+    target.EndTurnRecharge -= target.EndTurnRecharge * EnergyChargeDebuff;
+    target.HitChance -= HitChanceDebuff;
+}
+
+void HealAction()
+{
+    Entity& target = Playerturn ? Computer : Player;
+    Entity& user = Playerturn ? Player : Computer;
+
+    float HealAmount;
+    int EnergyCost = 15;
+
+    if (!user.HasHealed)
+    {
+        user.Energy -= EnergyCost;
+        HealAmount = user.Energy;
+        user.Energy -= HealAmount;
+        user.Health += HealAmount;
+    }
+    else
+    {
+        std::cout << "\n user already healed last turn!";
+    }
+    
 
 }
 
@@ -149,18 +206,20 @@ void UpdatePlayerAction(Actions action)
         AttackAction();
         break;
     case 2:
-        std::cout << "player special attacks! \n";
+        //std::cout << "player special attacks! \n";
         SpecialAttackAction();
         break;
     case 3:
         RechargeAction();
-        std::cout << "player recharges!";
+        //std::cout << "player recharges!\n";
         break;
     case 4:
-        std::cout << "player defends!";
+        DefendAction();
+        //std::cout << "player defends!";
         break;
     case 5:
-        std::cout << "player heals!";
+        HealAction();
+        //std::cout << "player heals!";
         break;
         }
 }
@@ -171,7 +230,7 @@ int main()
     int PlayerInput;
     SetPlayerVariable(Player);
     SetPlayerVariable(Computer);
-
+    
     
     //PlayerAction = Attack;
     //UpdatePlayerAction();
@@ -196,9 +255,11 @@ int main()
 
         std::cout << "\nPlayer health: " << Player.Health;
         std::cout << "\nPlayer energy: " << Player.Energy;
+        std::cout << "\nplayer hitchance: " << Player.HitChance;
 
         std::cout << "\nComputer health: " << Computer.Health;
         std::cout << "\nComputer energy: " << Computer.Energy;
+        std::cout << "\nComputer hitchance: " << Computer.HitChance;
 
         std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
         //std::cin >> PlayerAction;
@@ -206,15 +267,25 @@ int main()
         if (PlayerInput <= 5)
         {
             UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+            Playerturn = false;
         }
         else
         {
             std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
             std::cin >> PlayerInput;
             UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+            Playerturn = false;
         }
 
-
+        if (Playerturn == false)
+        {
+            std::cout << "\nComputer turn";
+            PlayerInput = rand() % 3 + 1;
+            std::cout << "Computer decides to: " << static_cast<Actions>(PlayerInput);
+            UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+            Playerturn = true;
+        }
+        EndTurnRecharge();
 
     }
 
