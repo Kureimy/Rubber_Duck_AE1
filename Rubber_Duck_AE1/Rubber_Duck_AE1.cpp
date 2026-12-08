@@ -48,7 +48,7 @@ void AttackAction()
     re.seed(time(NULL));
     std::uniform_int_distribution<int> uni(1, 15);
 
-   
+    user.HasHealed = false;
     int DiceRoll = rand() % 101;
     int HitChance = 80;
     user.HitChance = HitChance;
@@ -86,7 +86,7 @@ void AttackAction()
     }
     else
     {
-        std::cout << "\nnot enough energy";
+        std::cout << "\nnot enough energy to attack";
     }
 }
 
@@ -98,6 +98,7 @@ void SpecialAttackAction()
     re.seed(time(NULL));
     std::uniform_int_distribution<int> uni(5, 25);
     
+    user.HasHealed = false;
     int DiceRoll = rand() % 101;
     int HitChance = 50;
     user.HitChance = HitChance;
@@ -127,11 +128,11 @@ void SpecialAttackAction()
     else if (DiceRoll > HitChance)
     {
         user.Energy -= EnergyCost;
-        std::cout << "\nattack missed!";
+        std::cout << "\nspecial attack missed!";
     }
     else
     {
-        std::cout << "\nnot enough energy";
+        std::cout << "\nnot enough energy to special attack";
     }
 }
 
@@ -139,6 +140,7 @@ void RechargeAction()
 {
     Entity& target = Playerturn ? Computer : Player;
     Entity& user = Playerturn ? Player : Computer;
+    user.HasHealed = false;
     int RechargeMultiplier = 5;
     int HitChangeBuff = 20;
 
@@ -155,6 +157,7 @@ void DefendAction()
 {
     Entity& target = Playerturn ? Computer : Player;
     Entity& user = Playerturn ? Player : Computer;
+    user.HasHealed = false;
     int HitChanceDebuff = 50;
     float EnergyChargeDebuff = 0.30;
 
@@ -170,18 +173,29 @@ void HealAction()
     float HealAmount;
     int EnergyCost = 15;
 
-    if (!user.HasHealed)
+    if ((!user.HasHealed) && (user.Energy >= EnergyCost))
     {
         user.Energy -= EnergyCost;
         HealAmount = user.Energy;
         user.Energy -= HealAmount;
         user.Health += HealAmount;
+        user.HasHealed = true;
+    }
+    else if (user.HasHealed)
+    {
+        std::cout << "\nuser already healed last turn!";
     }
     else
     {
-        std::cout << "\n user already healed last turn!";
+        std::cout << "\nnot enough energy to heal";
     }
     
+
+    if (user.Health > user.MaxHealth)
+    {
+        user.Health = user.MaxHealth;
+    }
+
 
 }
 
@@ -280,7 +294,7 @@ int main()
         if (Playerturn == false)
         {
             std::cout << "\nComputer turn";
-            PlayerInput = rand() % 3 + 1;
+            PlayerInput = rand() % 5 + 1;
             std::cout << "Computer decides to: " << static_cast<Actions>(PlayerInput);
             UpdatePlayerAction(static_cast<Actions>(PlayerInput));
             Playerturn = true;

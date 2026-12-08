@@ -5,8 +5,8 @@ class Entity
 public:
     int Health;
     int MaxHealth;
-    float Energy;
-    float MaxEnergy;
+    int Energy;
+    int MaxEnergy;
     float EndTurnRecharge;
     int HitChance;
     int Damage;
