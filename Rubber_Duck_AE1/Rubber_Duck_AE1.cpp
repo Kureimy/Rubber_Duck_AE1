@@ -79,7 +79,7 @@ void AttackAction()
         std::cout << "\nhit for: " << Damage;
         //std::cout << target.Health;
     }
-    else if (DiceRoll > HitChance)
+    else if ((DiceRoll > HitChance) && (user.Energy >= EnergyCost))
     {
         user.Energy -= EnergyCost;
         std::cout << "\nattack missed!";
@@ -125,7 +125,7 @@ void SpecialAttackAction()
         std::cout << "\nhit for: " << Damage;
         //std::cout << Damage;
     }
-    else if (DiceRoll > HitChance)
+    else if ((DiceRoll > HitChance) && (user.Energy >= EnergyCost))
     {
         user.Energy -= EnergyCost;
         std::cout << "\nspecial attack missed!";
@@ -147,6 +147,7 @@ void RechargeAction()
     if (user.Energy < user.MaxEnergy)
     {
         user.Energy += user.EndTurnRecharge * RechargeMultiplier;
+        user.EndTurnRecharge = 5;
     }
     
     target.HitChance += HitChangeBuff;
@@ -184,10 +185,12 @@ void HealAction()
     else if (user.HasHealed)
     {
         std::cout << "\nuser already healed last turn!";
+        Playerturn = false;
     }
     else
     {
         std::cout << "\nnot enough energy to heal";
+        Playerturn = false;
     }
     
 
@@ -196,9 +199,7 @@ void HealAction()
         user.Health = user.MaxHealth;
     }
 
-
 }
-
 
 enum Actions {
     Attack = 1,
@@ -210,9 +211,19 @@ enum Actions {
 
 enum Actions PlayerAction;
 
-void UpdatePlayerAction(Actions action)
+Actions IntToEnum(int input) {
+    switch (input) {
+        case 1: return Attack;
+        case 2: return SpecialAttack;
+        case 3: return Recharge;
+        case 4: return Defend;
+        case 5: return Heal;
+    }
+}
+
+void UpdatePlayerAction(int action)
 {
-    PlayerAction = action;
+    //PlayerAction = action;
     switch (action) {
     case 1:
         //std::cout << "player attacks! \n";
@@ -269,25 +280,43 @@ int main()
 
         std::cout << "\nPlayer health: " << Player.Health;
         std::cout << "\nPlayer energy: " << Player.Energy;
-        std::cout << "\nplayer hitchance: " << Player.HitChance;
+        //std::cout << "\nplayer hitchance: " << Player.HitChance;
 
         std::cout << "\nComputer health: " << Computer.Health;
         std::cout << "\nComputer energy: " << Computer.Energy;
-        std::cout << "\nComputer hitchance: " << Computer.HitChance;
+        //std::cout << "\nComputer hitchance: " << Computer.HitChance;
 
-        std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
+        std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal, Input a letter for autobattle :D" << std::endl;
         //std::cin >> PlayerAction;
+        
         std::cin >> PlayerInput;
+        while (not (PlayerInput < 5 && PlayerInput > 0)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "\ninvalid input, try again: ";
+            //PlayerInput = 1;
+            std::cin >> PlayerInput;
+        }
+        std::cout << "input is " << PlayerInput;
         if (PlayerInput <= 5)
         {
-            UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+            UpdatePlayerAction(PlayerInput);
+            //UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+            //IntToEnum(PlayerInput);
             Playerturn = false;
         }
-        else
+        else if (PlayerInput == 5)
+        {
+            UpdatePlayerAction(PlayerInput);
+            //IntToEnum(PlayerInput);
+            //UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+        }
+        else if (PlayerInput > 5)
         {
             std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
             std::cin >> PlayerInput;
-            UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+            UpdatePlayerAction(PlayerInput);
+            //UpdatePlayerAction(static_cast<Actions>(PlayerInput));
             Playerturn = false;
         }
 
@@ -302,7 +331,6 @@ int main()
         EndTurnRecharge();
 
     }
-
 
     //std::cout << "\n Action: " << PlayerAction;
 
