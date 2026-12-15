@@ -30,13 +30,13 @@ void EndTurnRecharge()
     if (Player.Energy < Player.MaxEnergy)
     {
         Player.Energy += Player.EndTurnRecharge;
-        std::cout << "\nPlayer energy recharged!";
+        std::cout << "\nPlayer energy recharged!" << std::endl;
     }
 
     if (Computer.Energy < Computer.MaxEnergy)
     {
         Computer.Energy += Computer.EndTurnRecharge;
-        std::cout << "\nComputer energy recharged!";
+        std::cout << "\nComputer energy recharged!" << std::endl;
     }
 }
 
@@ -76,17 +76,17 @@ void AttackAction()
     {
         user.Energy -= EnergyCost;
         target.TakeDmg(Damage);
-        std::cout << "\nhit for: " << Damage;
+        std::cout << "\nhit for: " << Damage << std::endl;
         //std::cout << target.Health;
     }
     else if ((DiceRoll > HitChance) && (user.Energy >= EnergyCost))
     {
         user.Energy -= EnergyCost;
-        std::cout << "\nattack missed!";
+        std::cout << "\nattack missed!" << std::endl;
     }
     else
     {
-        std::cout << "\nnot enough energy to attack";
+        std::cout << "\nnot enough energy to attack" << std::endl;
     }
 }
 
@@ -122,17 +122,17 @@ void SpecialAttackAction()
     {
         user.Energy -= EnergyCost;
         target.TakeDmg(Damage);
-        std::cout << "\nhit for: " << Damage;
+        std::cout << "\nhit for: " << Damage << std::endl;
         //std::cout << Damage;
     }
     else if ((DiceRoll > HitChance) && (user.Energy >= EnergyCost))
     {
         user.Energy -= EnergyCost;
-        std::cout << "\nspecial attack missed!";
+        std::cout << "\nspecial attack missed!" << std::endl;
     }
     else
     {
-        std::cout << "\nnot enough energy to special attack";
+        std::cout << "\nnot enough energy to special attack" << std::endl;
     }
 }
 
@@ -286,7 +286,7 @@ int main()
         std::cout << "\nComputer energy: " << Computer.Energy;
         //std::cout << "\nComputer hitchance: " << Computer.HitChance;
 
-        std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal, Input a letter for autobattle :D" << std::endl;
+        std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
         //std::cin >> PlayerAction;
         
         std::cin >> PlayerInput;
@@ -297,7 +297,7 @@ int main()
             //PlayerInput = 1;
             std::cin >> PlayerInput;
         }
-        std::cout << "input is " << PlayerInput;
+        //std::cout << "input is " << PlayerInput;
         if (PlayerInput <= 5)
         {
             UpdatePlayerAction(PlayerInput);
@@ -324,11 +324,12 @@ int main()
         {
             std::cout << "\nComputer turn";
             PlayerInput = rand() % 5 + 1;
-            std::cout << "Computer decides to: " << static_cast<Actions>(PlayerInput);
+            std::cout << "\nComputer decides to: " << static_cast<Actions>(PlayerInput) << std::endl;
             UpdatePlayerAction(static_cast<Actions>(PlayerInput));
             Playerturn = true;
         }
         EndTurnRecharge();
+
 
     }
 
