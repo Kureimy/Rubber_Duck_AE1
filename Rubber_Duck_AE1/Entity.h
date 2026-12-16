@@ -18,10 +18,10 @@ public:
         int damage = dmg;
         Health -= damage;
 
-        if (Health <= 0)
-        {
-            std::cout << "\ndied...";
-        }
+        //if (Health <= 0)
+        //{
+        //    std::cout << "\ndied...";
+        //}
         
         return Health;
     }

@@ -5,6 +5,7 @@
 #include "Entity.h"
 #include <string>
 #include <ctime>
+#include <cstdlib>
 #include <random>
 
 Entity Player;
@@ -255,7 +256,10 @@ int main()
     int PlayerInput;
     SetPlayerVariable(Player);
     SetPlayerVariable(Computer);
-    
+    int PlayerScore = 0;
+    int ComputerScore = 0;
+    bool GameRunning = false;
+    std::string YesNoInput;
     
     //PlayerAction = Attack;
     //UpdatePlayerAction();
@@ -274,64 +278,96 @@ int main()
     //    break;
     //case 5:
     //    std::cout << "player heals for: ";
+    // 
     //}
-
-    while ((Player.Health > 0) && (Computer.Health > 0)) {
-
-        std::cout << "\nPlayer health: " << Player.Health;
-        std::cout << "\nPlayer energy: " << Player.Energy;
-        //std::cout << "\nplayer hitchance: " << Player.HitChance;
-
-        std::cout << "\nComputer health: " << Computer.Health;
-        std::cout << "\nComputer energy: " << Computer.Energy;
-        //std::cout << "\nComputer hitchance: " << Computer.HitChance;
-
-        std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
-        //std::cin >> PlayerAction;
-        
-        std::cin >> PlayerInput;
-        while (not (PlayerInput < 5 && PlayerInput > 0)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\ninvalid input, try again: ";
-            //PlayerInput = 1;
-            std::cin >> PlayerInput;
-        }
-        //std::cout << "input is " << PlayerInput;
-        if (PlayerInput <= 5)
+    GameRunning = true;
+        while (GameRunning)
         {
-            UpdatePlayerAction(PlayerInput);
-            //UpdatePlayerAction(static_cast<Actions>(PlayerInput));
-            //IntToEnum(PlayerInput);
-            Playerturn = false;
-        }
-        else if (PlayerInput == 5)
-        {
-            UpdatePlayerAction(PlayerInput);
-            //IntToEnum(PlayerInput);
-            //UpdatePlayerAction(static_cast<Actions>(PlayerInput));
-        }
-        else if (PlayerInput > 5)
-        {
-            std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
-            std::cin >> PlayerInput;
-            UpdatePlayerAction(PlayerInput);
-            //UpdatePlayerAction(static_cast<Actions>(PlayerInput));
-            Playerturn = false;
+            while ((Player.Health > 0) && (Computer.Health > 0)) {
+
+                std::cout << "\nPlayer health: " << Player.Health;
+                std::cout << "\nPlayer energy: " << Player.Energy << std::endl;
+                //std::cout << "\nplayer hitchance: " << Player.HitChance;
+
+                std::cout << "\nComputer health: " << Computer.Health;
+                std::cout << "\nComputer energy: " << Computer.Energy;
+                //std::cout << "\nComputer hitchance: " << Computer.HitChance;
+
+                std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
+                //std::cin >> PlayerAction;
+
+                std::cin >> PlayerInput;
+                std::cout << "\x1B[2J\x1B[H";
+                while (!(PlayerInput <= 5 && PlayerInput > 0)) {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "\ninvalid input, try again: ";
+                    //PlayerInput = 1;
+                    std::cin >> PlayerInput;
+                }
+                //std::cout << "input is " << PlayerInput;
+                if (PlayerInput <= 5)
+                {
+                    UpdatePlayerAction(PlayerInput);
+                    //UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+                    //IntToEnum(PlayerInput);
+                    Playerturn = false;
+                }
+                else if (PlayerInput == 5)
+                {
+                    UpdatePlayerAction(PlayerInput);
+                    //IntToEnum(PlayerInput);
+                    //UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+                }
+                else if (PlayerInput > 5)
+                {
+                    std::cout << "\nChoose your action: 1. Attack, 2. Special ATk 3.Recharge, 4. Defend, 5. Heal" << std::endl;
+                    std::cin >> PlayerInput;
+                    UpdatePlayerAction(PlayerInput);
+                    //UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+                    Playerturn = false;
+                }
+
+                if (Playerturn == false)
+                {
+                    std::cout << "\nComputer turn";
+                    PlayerInput = rand() % 5 + 1;
+                    std::cout << "\nComputer decides to: " << static_cast<Actions>(PlayerInput) << std::endl;
+                    UpdatePlayerAction(static_cast<Actions>(PlayerInput));
+                    Playerturn = true;
+                }
+                EndTurnRecharge();
+            }
+            if (Player.Health <= 0)
+            {
+                std::cout << "\x1B[2J\x1B[H";
+                ComputerScore += 1;
+                std::cout << "Computer win!" << std::endl;
+            }
+            else if (Computer.Health <= 0)
+            {
+                std::cout << "\x1B[2J\x1B[H";
+                PlayerScore += 1;
+                std::cout << "Player win!" << std::endl;
+            }
+            GameRunning = false;
+            std::cout << "Score: " << PlayerScore << "-" << ComputerScore << std::endl;
+            std::cout << "Do you want to play again? Y/N" << std::endl;
+            std::cin >> YesNoInput;
+
+            if ((YesNoInput == "Y") || (YesNoInput == "y"))
+            {
+                GameRunning = true;
+                SetPlayerVariable(Player);
+                SetPlayerVariable(Computer);
+            }
+            else if ((YesNoInput == "N") || (YesNoInput == "n"))
+            {
+                GameRunning = false;
+                exit(0);
+            }
         }
 
-        if (Playerturn == false)
-        {
-            std::cout << "\nComputer turn";
-            PlayerInput = rand() % 5 + 1;
-            std::cout << "\nComputer decides to: " << static_cast<Actions>(PlayerInput) << std::endl;
-            UpdatePlayerAction(static_cast<Actions>(PlayerInput));
-            Playerturn = true;
-        }
-        EndTurnRecharge();
-
-
-    }
 
     //std::cout << "\n Action: " << PlayerAction;
 
